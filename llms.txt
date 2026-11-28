@@ -2,7 +2,7 @@
 
 > Tendi is a mood journal for iPhone and Apple Watch from Two Desks. Check in with one mood. Your entries build a record, and Tendi is honest about what that record can actually show.
 
-Tendi is planned for autumn 2026 and version 1.0 launches free, with no ads, subscriptions, or in-app purchases. No Tendi account is required, and there are no streaks, catching up, or deficit counters. The app is local-first: journal entries, notes, photos, recordings and their on-device transcripts, and locally computed insights stay on the user's device by default. If iCloud sync is enabled, data syncs through the user's personal Apple iCloud account, not through Tendi journal servers.
+Tendi is planned for December 2026 and version 1.0 launches free, with no ads, subscriptions, or in-app purchases. No Tendi account is required, and there are no streaks, catching up, or deficit counters. The app is local-first: journal entries, notes, photos, recordings and their on-device transcripts, and locally computed insights stay on the user's device by default. If iCloud sync is enabled, data syncs through the user's personal Apple iCloud account, not through Tendi journal servers.
 
 Tendi is a self-reflection and journaling tool. It is not intended to diagnose, treat, cure, or prevent any disease or mental health condition.
 

@@ -101,7 +101,7 @@
       "Journal content stays off Tendi servers",
       "Month Map",
       "Herbarium",
-      "Tendi is planned for autumn 2026"
+      "aiming for late December 2026"
     ],
     "privacy.html": [
       "That color is a visible mood signal",
@@ -402,12 +402,12 @@
   "socialCard": {
     "width": 1200,
     "height": 630,
-    "version": "20261115",
-    "pngSha256": "bfec26cd68328a4f88f0f86d1cd71dd92e0dedd3108636645ce75413b4ffdd28",
+    "version": "20261128",
+    "pngSha256": "675b5f8bb59bea803a7c8d3ef346b085a12f48f44512003054a80b179847a2df",
     "chromiumRevision": "1228",
     "browserVersion": "149.0.7827.55",
     "inputSha256": {
-      "social-card.svg": "df29e8de74b264f09131cc54465a9527eb5307634172731d2eb6b0d04cea3e1c",
+      "social-card.svg": "f8b1f55b9e9322463f30b0fb66f32c9d2a62dae7b1169e0f945279e263655f75",
       "assets/app-icon.png": "f9501562ec589399ec95a9bd6d2d8a764e48d1eaabb31299850f650117d12e84",
       "assets/screenshot-home.png": "b3c1a53f8528e35f9eba4655e386b434a973c21bbe0949a5a2830354a442dc59",
       "assets/screenshot-insights.png": "a182ac4e14c92d93f8da44ddf7ffc8aa4ef25ebdb52762f202db71907da7d35f",
@@ -416,7 +416,7 @@
     },
     "expectedSvgText": [
       "Tendi",
-      "Launching autumn 2026 · Free at launch",
+      "Launching December 2026 · Free at launch",
       "Check in with",
       "one mood.",
       "Your entries build a record. A private mood journal for iPhone + Apple Watch.",
