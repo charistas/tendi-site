@@ -29,7 +29,7 @@ Changed on 2026-12-21 after an independent review.
 - CAA: `0 issue "letsencrypt.org"` at the apex (Let's Encrypt serves the Fider and SMTP2GO subdomains and GitHub Pages). Cloudflare adds its own CAs automatically once any CAA record exists.
 - `_dmarc` is `p=none` with a `rua` report address from Cloudflare DMARC Management. Move to `p=quarantine` once a week of reports shows only Cloudflare and SMTP2GO passing, then to `p=reject`.
 - GitHub Pages verified domain: TXT `_github-pages-challenge-charistas`. Keep it.
-- Removed the unused Resend records (`send` MX and TXT, `resend._domainkey`). Resend had sent nothing from the domain; the Resend domain entry and its unused `bloomery-production` key still exist in the Resend account.
+- Removed the unused Resend records (`send` MX and TXT, `resend._domainkey`). Resend had sent nothing from the domain; its unused `bloomery-production` API key was deleted the same day. The Resend domain entry for `tendijournal.app` still exists but can no longer sign mail as the domain.
 - `feedback` CNAME points to `tendi.fider.io` (DNS only). The old `bloomery.fider.io` board was deleted.
 
 ## Remaining Findings
