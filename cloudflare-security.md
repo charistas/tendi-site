@@ -21,6 +21,17 @@ Applied on 2026-07-05 to both `tendijournal.app` and `twodesks.app`.
   - Set `X-Frame-Options: DENY`.
   - Remove `Access-Control-Allow-Origin`.
 
+## DNS and Email Records (tendijournal.app)
+
+Changed on 2026-12-21 after an independent review.
+
+- DNSSEC enabled; Cloudflare Registrar adds the DS record itself.
+- CAA: `0 issue "letsencrypt.org"` at the apex (Let's Encrypt serves the Fider and SMTP2GO subdomains and GitHub Pages). Cloudflare adds its own CAs automatically once any CAA record exists.
+- `_dmarc` is `p=none` with a `rua` report address from Cloudflare DMARC Management. Move to `p=quarantine` once a week of reports shows only Cloudflare and SMTP2GO passing, then to `p=reject`.
+- GitHub Pages verified domain: TXT `_github-pages-challenge-charistas`. Keep it.
+- Removed the unused Resend records (`send` MX and TXT, `resend._domainkey`). Resend had sent nothing from the domain; the Resend domain entry and its unused `bloomery-production` key still exist in the Resend account.
+- `feedback` CNAME points to `tendi.fider.io` (DNS only). The old `bloomery.fider.io` board was deleted.
+
 ## Remaining Findings
 
 - Cloudflare is still modifying live HTML on Two Desks, which receives Cloudflare-injected bot/AI-protection markup and JavaScript.
