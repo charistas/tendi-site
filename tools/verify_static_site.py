@@ -30,7 +30,7 @@ EXPECTED_CLAIM_FAMILIES = frozenset({
     "P", "D1", "D2", "C", "E", "A1", "A2", "A3", "F", "V", "G", "I", "H", "M",
 })
 EXPECTED_SCAN_EXTRA_PATHS = [
-    "llms.txt", "social-card.svg", "favicon.svg", ".well-known/security.txt",
+    "llms.txt", "social-card.svg", ".well-known/security.txt",
     "robots.txt", "sitemap.xml", "README.md", "AGENTS.md",
     ".github/copilot-instructions.md", ".cursor/rules/static-site.mdc",
 ]
