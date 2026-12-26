@@ -168,9 +168,6 @@
             <p>On supported iPhones and languages, you can turn on On-device AI for adaptive journaling prompts and related search results. It is off by default and runs on your iPhone with Apple's on-device model. Nothing it reads or writes goes to Tendi servers, TelemetryDeck or a server-side AI provider, and we do not use journal content to train AI models.</p>
             <p>Prompts can use your current check-in, the time of day, a short summary of recent entries (how many, your mood trend, recent feelings and frequent activities), and a Journaling Suggestion you picked: its title, which can name music or a podcast, its prompt, activities and workout summary. Its place name is replaced with "a place" first. Search themes are made from one saved entry at a time, including its note text, photo captions and voice transcript.</p>
             <p>Search themes are cached on your iPhone and left out of sync, exports, backups and analytics. Turning On-device AI off stops new themes but does not erase the cache; Delete All Data does. A prompt you pick becomes part of your journal when you save the entry. When AI is off or unavailable, Tendi uses its own curated prompts.</p>
-
-            <h3>Note tone check</h3>
-            <p>Separately, whether On-device AI is on or off, Tendi uses Apple's on-device language tools when you save a note of 10 or more characters, to estimate whether it sounds positive or negative. If that is far from the mood you chose, Tendi asks whether you want to take another look or save as written. The score is not saved or sent to analytics.</p>
         </section>
 
         <section class="content-section" id="analytics" data-capture="analytics">
@@ -189,7 +186,7 @@
             <p>Some events include counts or durations in broad ranges. Each event also carries a random session ID, the time, app and OS versions, platform details, whether Tendi came from the App Store or TestFlight, and a random installation ID that is hashed before it is sent. As with any internet connection, TelemetryDeck also receives your IP address.</p>
 
             <h3>What is never sent</h3>
-            <p>Analytics never include journal or prompt text, mood and emotion values, activity names, search text, photos, recordings, transcripts, the note tone check, HealthKit samples and measurements, cycle dates, precise locations, email addresses or advertising identifiers. Tendi also sends nothing about your health or cycle settings, permissions or insights, health-history processing, breathing and grounding, wellbeing offers, or crisis resources.</p>
+            <p>Analytics never include journal or prompt text, mood and emotion values, activity names, search text, photos, recordings, transcripts, HealthKit samples and measurements, cycle dates, precise locations, email addresses or advertising identifiers. Tendi also sends nothing about your health or cycle settings, permissions or insights, health-history processing, breathing and grounding, wellbeing offers, or crisis resources.</p>
 
             <h3>The installation ID</h3>
             <p>The installation ID lets events from the same installation be linked over time. It is not an email address, account or advertising identifier. Tendi replaces it each time you turn analytics on and when you use Delete All Data. It is stored with Tendi's settings, so iPhone backups include it. Hashing does not make every event anonymous, and ordinary app-use events can still reveal how you use Tendi.</p>
@@ -286,11 +283,12 @@
         <section class="content-section highlight-section note-section" id="older-builds" data-capture="older-builds">
             <h2>Older TestFlight builds</h2>
             <p>In build 27 and earlier, iPhone widgets can show your check-in count and last mood. App Lock hides them.</p>
+            <p>In build 33 and earlier, whether On-device AI is on or off, Tendi uses Apple's on-device language tools when you save a note of 10 or more characters, to estimate whether it sounds positive or negative. If that is far from the mood you chose, Tendi asks whether you want to take another look or save as written. The score is not saved or sent to analytics.</p>
             <p>In TestFlight build 26 and earlier, these parts work differently:</p>
             <ul>
                 <li>Turning analytics on does not ask for your age range.</li>
                 <li>Only Delete All Data creates a new analytics ID, so events sent after you opt back in can be linked with those sent before you opted out.</li>
-                <li>With analytics on, the note tone check sends an event when it finds a mismatch, and another saying whether you saved as written, took another look or closed the message. These events contain no note text, score or mood. Later builds send neither, and discard any that an earlier build left unsent.</li>
+                <li>With analytics on, that note check sends an event when it finds a mismatch, and another saying whether you saved as written, took another look or closed the message. These events contain no note text, score or mood. Later builds send neither, and discard any that an earlier build left unsent.</li>
                 <li>If Delete All Data cannot clear the AI search themes, Tendi does not report that failure.</li>
             </ul>
         </section>
