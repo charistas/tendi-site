@@ -6,7 +6,7 @@ Static GitHub Pages site for [tendijournal.app](https://tendijournal.app), the p
 
 The site should communicate the current Tendi product:
 
-- Check in with one mood. Your entries build a record, and Tendi is honest about what that record can actually show.
+- Check in with just one mood. Tendi is honest about what your check-ins can actually show.
 - Quick check-ins, practical journal history, Month Map, Year Map, Herbarium, and careful insights.
 - Local-first privacy, no account requirement, optional iCloud sync, optional analytics, and no journal-content server access.
 - Support and privacy information for App Store review and users.

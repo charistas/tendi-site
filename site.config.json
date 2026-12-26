@@ -90,9 +90,8 @@
   ],
   "requiredPageText": {
     "index.html": [
-      "Check in with one mood",
-      "Your entries build a record",
-      "what that record can actually show",
+      "Check in with just one mood",
+      "what your check-ins can actually show",
       "A record that stays legible as it grows",
       "not a cause-and-effect claim",
       "Do I have to check in every day?",
@@ -291,11 +290,10 @@
   "promiseContract": {
     "index.html": {
       "captureSelector": "#hero-title",
-      "capture": "Check in with one mood.",
+      "capture": "Check in with just one mood.",
       "ledeSelector": ".hero-lede",
-      "record": "Your entries build a record",
-      "interpretation": "Tendi is honest about what that record can actually show",
-      "promiseVerbatim": "Check in with one mood. Your entries build a record, and Tendi is honest about what that record can actually show.",
+      "interpretation": "Tendi is honest about what your check-ins can actually show",
+      "promiseVerbatim": "Check in with just one mood. Tendi is honest about what your check-ins can actually show.",
       "supportContracts": [
         {
           "name": "record-support",
@@ -363,8 +361,8 @@
     "sharedImageAltAcrossPages": true,
     "canonicalByPage": {
       "index.html": {
-        "title": "Tendi: Mood Journal - Check in with one mood.",
-        "description": "Check in with one mood. Your entries build a record, and Tendi is honest about what that record can actually show. No streaks. No account required.",
+        "title": "Tendi: Mood Journal - Check in with just one mood.",
+        "description": "Check in with just one mood. Tendi is honest about what your check-ins can actually show. No streaks. No account required.",
         "canonical": "https://tendijournal.app/"
       },
       "privacy.html": {
@@ -390,7 +388,7 @@
   },
   "llmsAgreement": {
     "mustContainVerbatim": [
-      "Check in with one mood. Your entries build a record, and Tendi is honest about what that record can actually show.",
+      "Check in with just one mood. Tendi is honest about what your check-ins can actually show.",
       "mood journal",
       "Tendi is a self-reflection and journaling tool. It is not intended to diagnose, treat, cure, or prevent any disease or mental health condition."
     ],
@@ -400,12 +398,12 @@
   "socialCard": {
     "width": 1200,
     "height": 630,
-    "version": "20261225",
-    "pngSha256": "4eb3eff329b600b9ffcea510b1e43eb31df87af1314094a05a83b7f3430c6cbe",
+    "version": "20261226",
+    "pngSha256": "34c3d6f878afbd3996d2ea888f10221e020936f9d503b87ca90ee9d93350bbb7",
     "chromiumRevision": "1228",
     "browserVersion": "149.0.7827.55",
     "inputSha256": {
-      "social-card.svg": "1b1bc8afd3088212dea169f02f787d0a01f17263e5a34e97a6f19a481fa291e3",
+      "social-card.svg": "931ceb99f62cd9481fddbddad57382d36292a51270ca8f0709c146a0e7066229",
       "assets/app-icon.png": "f9501562ec589399ec95a9bd6d2d8a764e48d1eaabb31299850f650117d12e84",
       "assets/screenshot-home.png": "b3c1a53f8528e35f9eba4655e386b434a973c21bbe0949a5a2830354a442dc59",
       "assets/screenshot-insights.png": "a182ac4e14c92d93f8da44ddf7ffc8aa4ef25ebdb52762f202db71907da7d35f",
@@ -416,8 +414,8 @@
       "Tendi",
       "Launching this winter · Free at launch",
       "Check in with",
-      "one mood.",
-      "Your entries build a record. A private mood journal for iPhone + Apple Watch.",
+      "just one mood.",
+      "A private mood journal for iPhone + Apple Watch.",
       "No account required"
     ]
   }

@@ -362,7 +362,7 @@ test("homepage states the public promise in order", async ({ page }) => {
     };
   }, contract);
   expect(rendered.followsCapture).toBe(true);
-  expect(rendered.lede.indexOf(contract.record)).toBeLessThan(rendered.lede.indexOf(contract.interpretation));
+  expect(rendered.lede).toContain(contract.interpretation);
   expect(`${rendered.capture} ${rendered.lede}`).toBe(contract.promiseVerbatim);
   for (const supportContract of contract.supportContracts) {
     const target = page.locator(supportContract.selector);

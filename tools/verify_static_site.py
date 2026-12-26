@@ -45,8 +45,8 @@ EXPECTED_PROHIBITED_PAGE_TEXT = {
 }
 EXPECTED_CANONICAL_METADATA = {
     "index.html": {
-        "title": "Tendi: Mood Journal - Check in with one mood.",
-        "description": "Check in with one mood. Your entries build a record, and Tendi is honest about what that record can actually show. No streaks. No account required.",
+        "title": "Tendi: Mood Journal - Check in with just one mood.",
+        "description": "Check in with just one mood. Tendi is honest about what your check-ins can actually show. No streaks. No account required.",
         "canonical": "https://tendijournal.app/",
     },
     "privacy.html": {
@@ -66,9 +66,8 @@ EXPECTED_CANONICAL_METADATA = {
     },
 }
 HOMEPAGE_DESCRIPTION_CLAUSES = (
-    "Check in with one mood",
-    "Your entries build a record",
-    "Tendi is honest about what that record can actually show",
+    "Check in with just one mood",
+    "Tendi is honest about what your check-ins can actually show",
 )
 EXPECTED_SUPPORT_CONTRACTS = [
     {
@@ -607,8 +606,8 @@ def validate_metadata_parity(value: object) -> None:
         if actual != expected:
             fail(f"metadataParity.canonicalByPage.{page} must match the code-owned canonical metadata")
     homepage_description = canonical["index.html"]["description"]
-    if len(homepage_description) != 147:
-        fail("homepage canonical description must remain exactly 147 characters")
+    if len(homepage_description) != 122:
+        fail("homepage canonical description must remain exactly 122 characters")
     positions = [homepage_description.find(clause) for clause in HOMEPAGE_DESCRIPTION_CLAUSES]
     if any(position < 0 for position in positions) or positions != sorted(positions):
         fail("homepage canonical description must preserve capture, record, interpretation order")
@@ -734,8 +733,8 @@ def validate_config_schema(config: dict, *, strict_presence: bool) -> None:
         if not isinstance(config["promiseContract"], dict) or set(config["promiseContract"]) != {"index.html"}:
             fail("promiseContract must contain index.html only")
         promise = config["promiseContract"]["index.html"]
-        exact_keys(promise, {"captureSelector", "capture", "ledeSelector", "record", "interpretation", "promiseVerbatim", "supportContracts"}, "promiseContract.index.html")
-        for field_name in ("captureSelector", "capture", "ledeSelector", "record", "interpretation", "promiseVerbatim"):
+        exact_keys(promise, {"captureSelector", "capture", "ledeSelector", "interpretation", "promiseVerbatim", "supportContracts"}, "promiseContract.index.html")
+        for field_name in ("captureSelector", "capture", "ledeSelector", "interpretation", "promiseVerbatim"):
             value = promise[field_name]
             if not isinstance(value, str) or not value:
                 fail(f"promiseContract.{field_name} must be a non-empty string")
@@ -1018,10 +1017,8 @@ def check_promise_contract() -> None:
         failures.append("lede selector must resolve exactly once")
     elif len(capture) == 1:
         lede_text = node_text(lede[0])
-        record_index = lede_text.find(contract["record"])
-        interpretation_index = lede_text.find(contract["interpretation"])
-        if record_index < 0 or interpretation_index <= record_index:
-            failures.append("lede must contain record before interpretation")
+        if contract["interpretation"] not in lede_text:
+            failures.append("lede must contain interpretation")
         if lede[0].order <= capture[0].order:
             failures.append("lede must follow capture in document order")
         combined = normalize(f"{node_text(capture[0])} {lede_text}")
@@ -1503,7 +1500,7 @@ def check_claim_contract_selftest() -> None:
     for page in EXPECTED_CANONICAL_METADATA:
         incomplete_canonical = json.loads(json.dumps(base)); incomplete_canonical["metadataParity"]["canonicalByPage"].pop(page)
         metadata_mutations.append((f"incomplete canonical metadata without {page}", incomplete_canonical))
-    reordered_description = json.loads(json.dumps(base)); reordered_description["metadataParity"]["canonicalByPage"]["index.html"]["description"] = "Your entries build a record. Check in with one mood. Tendi is honest about what that record can actually show. No streaks. No account required."
+    reordered_description = json.loads(json.dumps(base)); reordered_description["metadataParity"]["canonicalByPage"]["index.html"]["description"] = "Tendi is honest about what your check-ins can actually show. Check in with just one mood. No streaks. No account required."
     metadata_mutations.append(("reordered homepage description", reordered_description))
     unknown_metadata = json.loads(json.dumps(base)); unknown_metadata["metadataParity"]["canonicalByPage"]["index.html"]["unknown"] = True
     metadata_mutations.append(("unknown canonical metadata field", unknown_metadata))
@@ -1511,7 +1508,7 @@ def check_claim_contract_selftest() -> None:
     metadata_mutations.append(("weakened metadata parity key list", weakened_parity))
     capture_only = json.loads(json.dumps(base))
     for metadata in capture_only["metadataParity"]["canonicalByPage"].values():
-        metadata["description"] = "Check in with one mood."
+        metadata["description"] = "Check in with just one mood."
     metadata_mutations.append(("config and all page descriptions weakened to capture-only", capture_only))
     for label, malformed in metadata_mutations:
         expect_failure(lambda malformed=malformed: validate_config_schema(malformed, strict_presence=False), label)

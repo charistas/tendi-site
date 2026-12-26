@@ -11,8 +11,8 @@
 ## Product Truth
 
 - Tendi is a mood journal for iPhone and Apple Watch from Two Desks.
-- The public promise is: Check in with one mood. Your entries build a record, and Tendi is honest about what that record can actually show.
-- Its clause order is fixed as capture, then accumulated record, then honest interpretation; no surface may reorder it.
+- The public promise is: Check in with just one mood. Tendi is honest about what your check-ins can actually show.
+- Its clause order is fixed as capture, then honest interpretation; no surface may reorder it.
 - Supporting product details include mood-first check-ins, practical journal history, Month Map, Year Map, Herbarium, optional iCloud sync, optional HealthKit, optional analytics, and no account requirement.
 - The expected app checkout is `../../tendi/` relative to this site; use a user-provided alternate location if needed. If it is unavailable, report the source gap before changing dependent claims.
 - Start with the app checkout's `docs/README.md` when site copy depends on current app behavior.
